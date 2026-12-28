@@ -4,6 +4,7 @@
 
 config RAK_ZEPHYR_BLE
 	bool "Zephyr Bluetooth host API for sketches"
+	depends on RAK_RUI_API
 	depends on BT_CONN
 	select BT_GATT_DYNAMIC_DB
 	select BT_DEVICE_NAME_DYNAMIC
