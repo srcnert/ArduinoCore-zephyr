@@ -1,5 +1,4 @@
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 checkout-command: git checkout -- cmake/llext-edk.cmake scripts/pylib/twister/twisterlib/handlers.py
@@ -7,7 +6,7 @@ clean-command: ""
 
 patches:
   - path: zephyr/0001-llext-edk-allow-slid-exports.patch
-    sha256sum: f7d68e73a369cf2c577f40ef4974629eecad8c8399dc207f73c8033fcdacbbac
+    sha256sum: ea62df1c7b866462b7bac115b0f7a574afda76772c4ab591bb03920af5441400
     module: zephyr
     author: Sercan Erat
     email: sercan.erat@rakwireless.com
@@ -20,7 +19,7 @@ patches:
       SLID under LL_EXTENSION_BUILD; sketch links inject the SLIDs with
       tools/llext-slid (platform.txt).
   - path: zephyr/0002-twister-match-serial-port-by-device-path.patch
-    sha256sum: 6495ecad41fb1dd4c4781fcde4fc4acc6261553f632e0509d05cf84ffbd7a397
+    sha256sum: 6e2293a8d08f2c5327cfeb476e02535b1681eabf06f081edc1a269a33e95a666
     module: zephyr
     author: Sercan Erat
     email: sercan.erat@rakwireless.com

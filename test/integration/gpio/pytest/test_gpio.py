@@ -1,5 +1,4 @@
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 """Host side of the gpio sketch: the CppUTest TESTs on the board do the checks,
