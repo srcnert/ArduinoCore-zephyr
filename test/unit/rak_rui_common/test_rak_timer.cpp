@@ -6,7 +6,6 @@
 
 #include <Arduino.h>
 
-#ifdef CONFIG_RAK_RUI_API
 #include <CppUTest/TestHarness.h>
 
 static volatile int calls;
@@ -164,5 +163,3 @@ TEST(RakTimer, runs_during_a_sleep) {
 	LONGS_EQUAL(1, calls);
 	CHECK_TRUE(millis() - start >= 50);
 }
-
-#endif /* CONFIG_RAK_RUI_API */

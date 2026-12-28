@@ -6,7 +6,6 @@
 
 #include <Arduino.h>
 
-#ifdef CONFIG_RAK_EMUL_BT_HCI
 #include <errno.h>
 #include <string.h>
 
@@ -316,5 +315,3 @@ TEST(RakBle, zephyr_advertising_is_left_alone) {
 	disconnect();
 	check_advertising(false);
 }
-
-#endif /* CONFIG_RAK_EMUL_BT_HCI */

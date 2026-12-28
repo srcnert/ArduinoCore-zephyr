@@ -6,7 +6,6 @@
 
 #include <Arduino.h>
 
-#ifdef CONFIG_RAK_RUI_API
 #include <CppUTest/TestHarness.h>
 
 static int wakeup_count;
@@ -98,5 +97,3 @@ TEST(RakSleep, wakeup_callback_runs_once_per_sleep) {
 	api.system.sleep.all(1);
 	LONGS_EQUAL(2, wakeup_count);
 }
-
-#endif /* CONFIG_RAK_RUI_API */

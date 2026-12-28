@@ -6,7 +6,6 @@
 
 #include <Arduino.h>
 
-#ifdef CONFIG_RAK_RUI_API
 #include <errno.h>
 
 #include <CppUTest/TestHarness.h>
@@ -100,5 +99,3 @@ TEST(RakSettings, small_buffer_truncates) {
 	LONGS_EQUAL(2, strlen(buf));
 	STRNCMP_EQUAL(KERNEL_VERSION_STRING, buf, 2);
 }
-
-#endif /* CONFIG_RAK_RUI_API */

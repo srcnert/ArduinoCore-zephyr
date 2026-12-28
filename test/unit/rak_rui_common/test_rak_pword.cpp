@@ -6,7 +6,6 @@
 
 #include <Arduino.h>
 
-#ifdef CONFIG_RAK_RUI_API
 #include <errno.h>
 
 #include <CppUTest/TestHarness.h>
@@ -62,5 +61,3 @@ TEST(RakPword, get_rejects_small_buffer) {
 
 	LONGS_EQUAL(-EINVAL, rak_pword_get(buf, sizeof(buf)));
 }
-
-#endif /* CONFIG_RAK_RUI_API */
