@@ -20,7 +20,8 @@ void rak_system_reboot(void);
  *
  * The settings are the api.system strings, the AT password, the values that
  * RZI's AT commands store and the LoRaWAN credentials and configuration. The
- * LoRaWAN protocol context, including the DevNonce, is kept.
+ * serial number and the LoRaWAN protocol context, including the DevNonce, are
+ * kept.
  *
  * The rest is still deleted when one of them fails. Must not be called from
  * an interrupt.

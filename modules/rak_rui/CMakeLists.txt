@@ -7,7 +7,7 @@ zephyr_library_sources_ifdef(CONFIG_RAK_EMUL_BT_HCI emul_bt_hci.c)
 zephyr_library_sources_ifdef(CONFIG_RAK_WORKQUEUE timer.c)
 zephyr_library_sources_ifdef(CONFIG_RAK_ZEPHYR_BLE ble.c zephyr_ble_exports.c)
 zephyr_library_sources_ifdef(CONFIG_RZI_LORAWAN lorawan_info.c)
-zephyr_library_sources_ifdef(CONFIG_SHELL rui_shell.c)
+zephyr_library_sources_ifdef(CONFIG_SHELL shell.c)
 
 zephyr_get(APP_BUILD_VERSION SYSBUILD LOCAL)
 string(TIMESTAMP build_time "%Y%m%d-%H%M%S" UTC)

@@ -284,7 +284,7 @@ copies of the same header.
 ### Flash layout
 
 MCUboot, the loader and the sketch share the 1 MB flash of the RAK4631. The
-layout is the same as in RZI:
+bootloader, image and sketch areas are the same as in RZI:
 
 | Partition | Address   | Size   | Contents                             |
 | --------- | --------- | ------ | ------------------------------------ |
@@ -294,8 +294,14 @@ layout is the same as in RZI:
 | user      | `0xd0000` | 160 KB | Sketch (image 3)                     |
 | storage   | `0xf8000` | 32 KB  | Saved settings and LoRaWAN data      |
 
-With `-S rui-api`, the last 8 KB of the storage (`0xfe000`) hold the LoRaWAN
-context of RZI.
+With `-S rui-api`, the storage has the four areas of RZI, 8 KB each:
+
+| Partition    | Address   | Contents                                       |
+| ------------ | --------- | ---------------------------------------------- |
+| storage      | `0xf8000` | Settings of RZI: LoRaWAN keys, AT password ... |
+| factory      | `0xfa000` | Factory settings saved with `AT+FACTORY`       |
+| user_storage | `0xfc000` | Settings of `api.system` and of the sketch     |
+| lora_context | `0xfe000` | LoRaWAN context                                |
 
 Uploads write the loader and the sketch directly to their partitions (single
 bank). MCUboot can also install a signed loader from `image-1` (dual bank).
@@ -339,7 +345,6 @@ In the Arduino IDE, select the board and then
 
 Each command leaves the other parts and the saved settings alone. The upload
 writes the loader or the sketch only if it differs from the one on the board.
-After a change of the flash map, write all three parts.
 
 If OpenOCD reports `AP lock engaged`, the chip is locked, for example after a
 failed MCUboot update. pyOCD unlocks it and writes MCUboot:

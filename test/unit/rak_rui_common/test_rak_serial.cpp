@@ -8,6 +8,7 @@
 #include <CppUTest/TestHarness.h>
 #include <rak/pword.h>
 #include <string.h>
+#include <zephyr/settings/settings.h>
 
 // Records what the RAK layer passes on, instead of driving a UART
 class FakeRAKSerial : public rak::ZephyrRAKSerial {
@@ -105,6 +106,27 @@ public:
 };
 
 static ATUart at_uart;
+
+static int count_at_setting(const char *key, size_t len, settings_read_cb read_cb, void *cb_arg,
+							void *param) {
+	ARG_UNUSED(len);
+	ARG_UNUSED(read_cb);
+	ARG_UNUSED(cb_arg);
+
+	// A reset keeps the serial number
+	if (key == nullptr || strcmp(key, "sn") != 0) {
+		(*static_cast<int *>(param))++;
+	}
+	return 0;
+}
+
+// Counts whatever RZI stored, so that a key renamed in RZI is found too
+static int stored_at_settings() {
+	int count = 0;
+
+	settings_load_subtree_direct("rzi", count_at_setting, &count);
+	return count;
+}
 
 TEST_GROUP(RakSerial) {
 	FakeRAKSerial serial;
@@ -207,6 +229,19 @@ TEST(RakSerialAt, pword_command_is_stored) {
 
 	LONGS_EQUAL(0, rak_pword_get(buf, sizeof(buf)));
 	STRCMP_EQUAL("8765", buf);
+}
+
+TEST(RakSerialAt, restore_default_clears_the_at_settings) {
+	api.system.restoreDefault();
+	LONGS_EQUAL(0, stored_at_settings());
+
+	port.begin(115200, rak::RAK_AT_MODE);
+	command("AT+ALIAS=my alias\r");
+	STRCMP_CONTAINS("OK", port.out);
+	LONGS_EQUAL(1, stored_at_settings());
+
+	api.system.restoreDefault();
+	LONGS_EQUAL(0, stored_at_settings());
 }
 
 TEST(RakSerialAt, pword_refuses_question_mark) {

@@ -8,16 +8,18 @@
 #include <zephyr/kernel.h>
 #include <zephyr/llext/symbol.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/settings/settings.h>
 #include <zephyr/sys/reboot.h>
 #include <zephyr/sys/util.h>
 
 #include <rzi/err.h>
 #include <rzi/lorawan/lorawan.h>
-#include <rzi/storage/storage.h>
 
 #include <rak/pword.h>
 #include <rak/settings.h>
 #include <rak/system.h>
+
+#include "rzi_settings.h"
 
 LOG_MODULE_DECLARE(rak_settings);
 
@@ -27,15 +29,22 @@ void rak_system_reboot(void) {
 	sys_reboot(SYS_REBOOT_COLD);
 }
 
-/* The keys that RZI's AT commands store, except the password (pword.c) */
+/*
+ * The keys that RZI's AT commands store, except the password (pword.c) and the
+ * serial number, which a reset must keep.
+ */
 static int clear_at_settings(void) {
-	static const char *const keys[] = {"alias", "sn", "lpm", "network_mode"};
-	int ret = 0;
+	static const char *const keys[] = {"rzi/alias", "rzi/lpm", "rzi/network_mode"};
+	int ret = rak_rzi_settings_init();
+
+	if (ret != 0) {
+		return ret;
+	}
 
 	for (size_t i = 0; i < ARRAY_SIZE(keys); i++) {
-		int rc = rzi_storage_delete("rzi", keys[i]);
-		if (rc != 0 && rc != -RZI_ERR_NOT_FOUND) {
-			LOG_ERR("Failed to delete rzi/%s: %s", keys[i], rzi_err_str(rc));
+		int rc = settings_delete(keys[i]);
+		if (rc != 0) {
+			LOG_ERR("Failed to delete %s: %d", keys[i], rc);
 			ret = -EIO;
 		}
 	}

@@ -11,6 +11,7 @@
 #include <rak/pword.h>
 #include <rak/settings.h>
 #include <rzi/version.h>
+#include <zephyr/settings/settings.h>
 #include <zephyr/toolchain.h>
 #include <zephyr/version.h>
 
@@ -78,6 +79,20 @@ TEST(RakSystem, restore_default) {
 	STRCMP_EQUAL(CONFIG_BOARD, api.system.modelId.get().c_str());
 	LONGS_EQUAL(0, rak_pword_get(pword, sizeof(pword)));
 	STRCMP_EQUAL("00000000", pword);
+}
+
+TEST(RakSystem, restore_default_keeps_the_serial_number) {
+	char sn[18] = "SN12345";
+	char stored[sizeof(sn)] = {0};
+
+	LONGS_EQUAL(0, settings_save_one("rzi/sn", sn, sizeof(sn)));
+
+	api.system.restoreDefault();
+
+	LONGS_EQUAL(sizeof(sn), settings_load_one("rzi/sn", stored, sizeof(stored)));
+	STRCMP_EQUAL(sn, stored);
+
+	LONGS_EQUAL(0, settings_delete("rzi/sn"));
 }
 
 // The QEMU board has no battery

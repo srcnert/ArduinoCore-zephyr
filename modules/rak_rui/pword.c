@@ -3,27 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/*
- * Stored where RZI's AT+PWORD stores it: rzi/pword, a 17 byte buffer padded
- * with NULs.
- */
-
 #include <errno.h>
 #include <string.h>
 
 #include <zephyr/llext/symbol.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/settings/settings.h>
 
 #include <rzi/at/at.h>
 #include <rzi/err.h>
-#include <rzi/storage/storage.h>
 
 #include <rak/pword.h>
 
+#include "rzi_settings.h"
+
 LOG_MODULE_DECLARE(rak_settings);
 
-#define PWORD_NS      "rzi"
-#define PWORD_KEY     "pword"
+#define PWORD_KEY     "rzi/pword"
 #define PWORD_SIZE    17
 #define PWORD_DEFAULT "00000000"
 
@@ -34,13 +30,16 @@ int rak_pword_get(char *buf, size_t size) {
 		return -EINVAL;
 	}
 
-	int rc = rzi_storage_read(PWORD_NS, PWORD_KEY, stored, sizeof(stored));
-	if (rc != 0 && rc != -RZI_ERR_NOT_FOUND) {
-		LOG_ERR("Failed to load %s/%s: %s", PWORD_NS, PWORD_KEY, rzi_err_str(rc));
+	ssize_t len = rak_rzi_settings_init();
+	if (len == 0) {
+		len = settings_load_one(PWORD_KEY, stored, sizeof(stored));
+	}
+	if (len != 0 && len != sizeof(stored)) {
+		LOG_ERR("Failed to load %s: %d", PWORD_KEY, (int)len);
 	}
 
 	stored[RAK_PWORD_MAX_LEN] = '\0';
-	strcpy(buf, rc == 0 && stored[0] != '\0' ? stored : PWORD_DEFAULT);
+	strcpy(buf, len == sizeof(stored) && stored[0] != '\0' ? stored : PWORD_DEFAULT);
 
 	return 0;
 }
@@ -64,9 +63,12 @@ int rak_pword_set(const char *pword) {
 
 	memcpy(stored, pword, len);
 
-	int rc = rzi_storage_write(PWORD_NS, PWORD_KEY, stored, sizeof(stored));
+	int rc = rak_rzi_settings_init();
+	if (rc == 0) {
+		rc = settings_save_one(PWORD_KEY, stored, sizeof(stored));
+	}
 	if (rc != 0) {
-		LOG_ERR("Failed to save %s/%s: %s", PWORD_NS, PWORD_KEY, rzi_err_str(rc));
+		LOG_ERR("Failed to save %s: %d", PWORD_KEY, rc);
 		return -EIO;
 	}
 
@@ -80,10 +82,13 @@ int rak_pword_set(const char *pword) {
 }
 
 int rak_pword_reset(void) {
-	int rc = rzi_storage_delete(PWORD_NS, PWORD_KEY);
+	int rc = rak_rzi_settings_init();
 
-	if (rc != 0 && rc != -RZI_ERR_NOT_FOUND) {
-		LOG_ERR("Failed to delete %s/%s: %s", PWORD_NS, PWORD_KEY, rzi_err_str(rc));
+	if (rc == 0) {
+		rc = settings_delete(PWORD_KEY);
+	}
+	if (rc != 0) {
+		LOG_ERR("Failed to delete %s: %d", PWORD_KEY, rc);
 		return -EIO;
 	}
 

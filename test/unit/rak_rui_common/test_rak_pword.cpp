@@ -9,6 +9,7 @@
 
 #include <CppUTest/TestHarness.h>
 #include <rak/pword.h>
+#include <zephyr/settings/settings.h>
 
 TEST_GROUP(RakPword) {
 	char saved_pword[RAK_PWORD_MAX_LEN + 1];
@@ -53,6 +54,14 @@ TEST(RakPword, rejects_invalid) {
 
 	rak_pword_get(after, sizeof(after));
 	STRCMP_EQUAL(before, after);
+}
+
+TEST(RakPword, wrong_stored_size_gives_the_default) {
+	char buf[RAK_PWORD_MAX_LEN + 1];
+
+	LONGS_EQUAL(0, settings_save_one("rzi/pword", "1234", sizeof("1234")));
+	LONGS_EQUAL(0, rak_pword_get(buf, sizeof(buf)));
+	STRCMP_EQUAL("00000000", buf);
 }
 
 TEST(RakPword, get_rejects_small_buffer) {

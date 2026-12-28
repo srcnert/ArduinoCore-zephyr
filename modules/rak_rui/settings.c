@@ -4,9 +4,8 @@
  */
 
 /*
- * NS_RZI holds the values RZI's AT commands also store, with RZI's key and
- * length.
- * NS_ARDUINO holds the values RUI's API stores, with RUI's key and length.
+ * NS_ARDUINO holds the values RUI's API stores, with RUI's key and length. It is
+ * in the user storage of RZI.
  *
  * A key is part of the flash format: once released, never rename or reuse it.
  */
@@ -27,9 +26,10 @@
 
 #include <rak/settings.h>
 
+#include "rzi_settings.h"
+
 LOG_MODULE_REGISTER(rak_settings, LOG_LEVEL_ERR);
 
-#define NS_RZI     "rzi"
 #define NS_ARDUINO "arduino"
 
 /* Stored as a max_len + 1 byte buffer padded with NULs, the format RZI's AT commands use */
@@ -113,6 +113,25 @@ static int stored_set(const struct stored_string *s, const char *value) {
 		LOG_ERR("Failed to save %s/%s: %s", s->ns, s->key, rzi_err_str(rc));
 		return -EIO;
 	}
+
+	return 0;
+}
+
+int rak_rzi_settings_init(void) {
+	static bool ready;
+	struct rzi_storage_info info;
+
+	if (ready) {
+		return 0;
+	}
+
+	int rc = rzi_storage_get_info(&info);
+	if (rc != 0) {
+		LOG_ERR("Failed to start the RZI storage: %s", rzi_err_str(rc));
+		return -EIO;
+	}
+
+	ready = true;
 
 	return 0;
 }
