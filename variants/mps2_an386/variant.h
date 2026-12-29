@@ -8,6 +8,8 @@
 #ifndef _VARIANT_MPS2_AN386_
 #define _VARIANT_MPS2_AN386_
 
+#include <time.h>
+
 /*
  * Arm MPS2 with the AN386 (Cortex-M4F) FPGA image, as emulated by the
  * QEMU mps2-an386 machine. It runs the Arduino core without hardware.
