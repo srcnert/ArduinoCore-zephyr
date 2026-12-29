@@ -42,7 +42,7 @@ extern "C" {
  *
  * @retval 0       Success.
  * @retval -EINVAL The radio does not support @p dbm; the power is unchanged.
- * @retval <0      The Bluetooth stack failed.
+ * @retval <0      The Bluetooth stack failed, a negative errno value.
  */
 int rak_ble_set_tx_power(int8_t dbm);
 
@@ -75,7 +75,7 @@ uint32_t rak_ble_get_adv_interval(void);
  *
  * @retval 0       Success.
  * @retval -EINVAL Invalid @p name.
- * @retval <0      The Bluetooth stack failed.
+ * @retval <0      The Bluetooth stack failed, a negative errno value.
  */
 int rak_ble_set_name(const char *name);
 
@@ -103,7 +103,7 @@ int rak_ble_get_name(char *buf, size_t size);
  *
  * @retval 0       Success.
  * @retval -EINVAL @p seconds is out of range.
- * @retval <0      The Bluetooth stack failed.
+ * @retval <0      The Bluetooth stack failed, a negative errno value.
  */
 int rak_ble_adv_start(uint8_t seconds);
 
@@ -111,8 +111,8 @@ int rak_ble_adv_start(uint8_t seconds);
  * @brief Stops the advertising, also the one that waits for a connection to
  *        end.
  *
- * @retval 0    Success, or it was not running.
- * @retval <0 The Bluetooth stack failed.
+ * @retval 0  Success, or it was not running.
+ * @retval <0 The Bluetooth stack failed, a negative errno value.
  */
 int rak_ble_adv_stop(void);
 

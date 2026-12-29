@@ -3,12 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include <errno.h>
-
 #include <zephyr/kernel.h>
 #include <zephyr/llext/symbol.h>
 #include <zephyr/logging/log.h>
-#include <zephyr/settings/settings.h>
 #include <zephyr/sys/reboot.h>
 #include <zephyr/sys/util.h>
 
@@ -35,23 +32,20 @@ void rak_system_reboot(void) {
  */
 static int clear_at_settings(void) {
 	static const char *const keys[] = {"rzi/alias", "rzi/lpm", "rzi/network_mode"};
-	int ret = rak_rzi_settings_init();
-
-	if (ret != 0) {
-		return ret;
-	}
+	int ret = 0;
 
 	for (size_t i = 0; i < ARRAY_SIZE(keys); i++) {
-		int rc = settings_delete(keys[i]);
+		int rc = rak_rzi_settings_write(keys[i], NULL, 0);
 		if (rc != 0) {
-			LOG_ERR("Failed to delete %s: %d", keys[i], rc);
-			ret = -EIO;
+			LOG_ERR("Failed to delete %s: %s", keys[i], rzi_err_str(rc));
+			ret = rc;
 		}
 	}
 
 	return ret;
 }
 
+#ifdef CONFIG_RZI_LORAWAN
 static int clear_lorawan_settings(void) {
 	int rc = 0;
 
@@ -72,30 +66,36 @@ static int clear_lorawan_settings(void) {
 
 	if (rc != 0) {
 		LOG_ERR("Failed to clear the LoRaWAN settings: %s", rzi_err_str(rc));
-		return -EIO;
+		return rc;
 	}
 
 	return 0;
 }
+#endif
 
 int rak_system_restore_default(void) {
 	int ret = 0;
-
-	if (rak_setting_reset_all() != 0) {
-		ret = -EIO;
+	int rc = rak_setting_reset_all();
+	if (rc != 0) {
+		ret = rc;
 	}
 
-	if (rak_pword_reset() != 0) {
-		ret = -EIO;
+	rc = rak_pword_reset();
+	if (rc != 0) {
+		ret = rc;
 	}
 
-	if (clear_at_settings() != 0) {
-		ret = -EIO;
+	rc = clear_at_settings();
+	if (rc != 0) {
+		ret = rc;
 	}
 
-	if (IS_ENABLED(CONFIG_RZI_LORAWAN) && clear_lorawan_settings() != 0) {
-		ret = -EIO;
+#ifdef CONFIG_RZI_LORAWAN
+	rc = clear_lorawan_settings();
+	if (rc != 0) {
+		ret = rc;
 	}
+#endif
 
 	return ret;
 }

@@ -36,9 +36,11 @@ enum rak_setting {
  * @param buf  Receives the value.
  * @param size Size of @p buf; RAK_SETTING_MAX_LEN + 1 fits every value.
  *
- * @retval 0       Success.
- * @retval -EINVAL Unknown @p id or zero @p size; @p buf holds an empty string.
- * @retval -ENOSPC @p buf is too small; it holds the truncated value.
+ * @retval 0                      Success.
+ * @retval -RZI_ERR_INVALID_PARAM Unknown @p id, @p buf holds an empty string;
+ *                                or zero @p size.
+ * @retval -RZI_ERR_NO_RESOURCE   @p buf is too small; it holds the truncated
+ *                                value.
  */
 int rak_setting_get(enum rak_setting id, char *buf, size_t size);
 
@@ -48,9 +50,11 @@ int rak_setting_get(enum rak_setting id, char *buf, size_t size);
  * @param id    Value to write.
  * @param value Printable ASCII characters, 1 to the value's maximum length.
  *
- * @retval 0       Success.
- * @retval -EINVAL Unknown or read-only @p id, or invalid @p value.
- * @retval -EIO    The value cannot be stored.
+ * @retval 0                      Success.
+ * @retval -RZI_ERR_INVALID_PARAM Unknown or read-only @p id, or invalid
+ *                                @p value.
+ * @retval <0                     The value cannot be stored, a negative rzi_err
+ *                                code.
  */
 int rak_setting_set(enum rak_setting id, const char *value);
 
@@ -59,8 +63,8 @@ int rak_setting_set(enum rak_setting id, const char *value);
  *
  * Not exported to sketches: rak_system_restore_default() calls it.
  *
- * @retval 0    Success.
- * @retval -EIO At least one value was not deleted.
+ * @retval 0  Success.
+ * @retval <0 At least one value was not deleted, the last negative rzi_err code.
  */
 int rak_setting_reset_all(void);
 

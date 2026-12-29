@@ -61,8 +61,11 @@ int rak_battery_get_mv(void) {
 	}
 
 	rc = voltage_divider_scale_dt(&vbatt, &mv);
+	if (rc != 0) {
+		return rc;
+	}
 
-	return rc != 0 ? rc : mv;
+	return mv;
 }
 
 #else

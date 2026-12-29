@@ -8,8 +8,8 @@
  * @brief RUI-compatible system API, reached as @c api.system.
  */
 
-#ifndef __RAK_SYSTEM_H__
-#define __RAK_SYSTEM_H__
+#ifndef __RAK_SYSTEM_API_H__
+#define __RAK_SYSTEM_API_H__
 
 #include <api/String.h>
 
@@ -252,4 +252,4 @@ public:
 
 /** @} */
 
-#endif /* __RAK_SYSTEM_H__ */
+#endif /* __RAK_SYSTEM_API_H__ */

@@ -84,30 +84,28 @@ void rak_sleep_all(int64_t ms) {
 }
 
 int rak_sleep_set_wakeup_pin(const struct device *port, gpio_pin_t pin, bool rising) {
-	int ret;
-
 	if (wakeup_port != NULL) {
 		gpio_pin_interrupt_configure(wakeup_port, wakeup_pin, GPIO_INT_DISABLE);
 		gpio_remove_callback(wakeup_port, &wakeup_pin_callback);
 		wakeup_port = NULL;
 	}
 
-	ret = gpio_pin_configure(port, pin, GPIO_INPUT | (rising ? GPIO_PULL_DOWN : GPIO_PULL_UP));
-	if (ret != 0) {
-		return ret;
+	int rc = gpio_pin_configure(port, pin, GPIO_INPUT | (rising ? GPIO_PULL_DOWN : GPIO_PULL_UP));
+	if (rc != 0) {
+		return rc;
 	}
 
 	gpio_init_callback(&wakeup_pin_callback, wakeup_pin_isr, BIT(pin));
-	ret = gpio_add_callback(port, &wakeup_pin_callback);
-	if (ret != 0) {
-		return ret;
+	rc = gpio_add_callback(port, &wakeup_pin_callback);
+	if (rc != 0) {
+		return rc;
 	}
 
-	ret = gpio_pin_interrupt_configure(port, pin,
-									   rising ? GPIO_INT_EDGE_RISING : GPIO_INT_EDGE_FALLING);
-	if (ret != 0) {
+	rc = gpio_pin_interrupt_configure(port, pin,
+									  rising ? GPIO_INT_EDGE_RISING : GPIO_INT_EDGE_FALLING);
+	if (rc != 0) {
 		gpio_remove_callback(port, &wakeup_pin_callback);
-		return ret;
+		return rc;
 	}
 
 	wakeup_port = port;

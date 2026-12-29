@@ -5,11 +5,10 @@
 
 #include <Arduino.h>
 
-#include <errno.h>
-
 #include <CppUTest/TestHarness.h>
 #include <rak/pword.h>
 #include <rak/settings.h>
+#include <rzi/err.h>
 #include <rzi/version.h>
 #include <zephyr/settings/settings.h>
 #include <zephyr/toolchain.h>
@@ -103,13 +102,13 @@ TEST(RakSystem, battery_without_a_divider) {
 TEST_GROUP(RakSettings){};
 
 TEST(RakSettings, read_only_values_reject_set) {
-	LONGS_EQUAL(-EINVAL, rak_setting_set(RAK_SETTING_API_VERSION, "1.2.3"));
+	LONGS_EQUAL(-RZI_ERR_INVALID_PARAM, rak_setting_set(RAK_SETTING_API_VERSION, "1.2.3"));
 }
 
 TEST(RakSettings, small_buffer_truncates) {
 	char buf[3];
 
-	LONGS_EQUAL(-ENOSPC, rak_setting_get(RAK_SETTING_API_VERSION, buf, sizeof(buf)));
+	LONGS_EQUAL(-RZI_ERR_NO_RESOURCE, rak_setting_get(RAK_SETTING_API_VERSION, buf, sizeof(buf)));
 	LONGS_EQUAL(2, strlen(buf));
 	STRNCMP_EQUAL(KERNEL_VERSION_STRING, buf, 2);
 }

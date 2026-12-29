@@ -3,8 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include <errno.h>
-
 #include <zephyr/llext/symbol.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/util.h>
@@ -58,7 +56,7 @@ int rak_at_start(rak_at_write_t write, void *user_data) {
 	rc = rzi_at_init(&io, commands, ARRAY_SIZE(commands));
 	if (rc != 0) {
 		LOG_ERR("Failed to start the AT service: %s", rzi_err_str(rc));
-		return -EIO;
+		return rc;
 	}
 
 	started = true;
@@ -67,7 +65,7 @@ int rak_at_start(rak_at_write_t write, void *user_data) {
 }
 
 int rak_at_receive(const uint8_t *data, size_t size) {
-	return rzi_at_receive(data, size) == 0 ? 0 : -EIO;
+	return rzi_at_receive(data, size);
 }
 
 EXPORT_SYMBOL(rak_at_start);

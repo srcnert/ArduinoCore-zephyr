@@ -99,10 +99,15 @@ static int write_tx_power(uint8_t handle_type, uint16_t handle, int8_t dbm) {
 
 	/* The controller takes the closest power that it supports */
 	rp = (void *)rsp->data;
-	rc = rp->selected_tx_power == dbm ? 0 : -EINVAL;
+	int8_t selected = rp->selected_tx_power;
+
 	net_buf_unref(rsp);
 
-	return rc;
+	if (selected != dbm) {
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 static int start_adv(void) {

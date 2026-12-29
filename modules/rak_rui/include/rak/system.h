@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#ifndef __RAK_SYSTEM_C_H__
-#define __RAK_SYSTEM_C_H__
+#ifndef __RAK_SYSTEM_H__
+#define __RAK_SYSTEM_H__
 
 #ifdef __cplusplus
 extern "C" {
@@ -26,8 +26,9 @@ void rak_system_reboot(void);
  * The rest is still deleted when one of them fails. Must not be called from
  * an interrupt.
  *
- * @retval 0    Success.
- * @retval -EIO At least one setting was not deleted.
+ * @retval 0  Success.
+ * @retval <0 At least one setting was not deleted, the last negative rzi_err
+ *            code.
  */
 int rak_system_restore_default(void);
 
@@ -35,4 +36,4 @@ int rak_system_restore_default(void);
 }
 #endif
 
-#endif /* __RAK_SYSTEM_C_H__ */
+#endif /* __RAK_SYSTEM_H__ */

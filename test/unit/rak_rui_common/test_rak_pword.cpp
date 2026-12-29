@@ -5,10 +5,9 @@
 
 #include <Arduino.h>
 
-#include <errno.h>
-
 #include <CppUTest/TestHarness.h>
 #include <rak/pword.h>
+#include <rzi/err.h>
 #include <zephyr/settings/settings.h>
 
 TEST_GROUP(RakPword) {
@@ -67,5 +66,5 @@ TEST(RakPword, wrong_stored_size_gives_the_default) {
 TEST(RakPword, get_rejects_small_buffer) {
 	char buf[RAK_PWORD_MAX_LEN];
 
-	LONGS_EQUAL(-EINVAL, rak_pword_get(buf, sizeof(buf)));
+	LONGS_EQUAL(-RZI_ERR_INVALID_PARAM, rak_pword_get(buf, sizeof(buf)));
 }

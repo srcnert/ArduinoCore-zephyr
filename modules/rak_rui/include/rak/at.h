@@ -32,8 +32,8 @@ typedef int (*rak_at_write_t)(const uint8_t *data, size_t size, void *user_data)
  * @param write     Writes the replies.
  * @param user_data Passed to @p write.
  *
- * @retval 0    Success.
- * @retval -EIO The service cannot start.
+ * @retval 0  Success.
+ * @retval <0 The service cannot start, a negative rzi_err code.
  */
 int rak_at_start(rak_at_write_t write, void *user_data);
 
@@ -45,9 +45,10 @@ int rak_at_start(rak_at_write_t write, void *user_data);
  * @param data Received bytes.
  * @param size Number of bytes.
  *
- * @retval 0    Success.
- * @retval -EIO The service is not started or its buffer is full; the bytes
- *              that did not fit are dropped.
+ * @retval 0                  Success.
+ * @retval -RZI_ERR_NOT_READY The service is not started.
+ * @retval -RZI_ERR_OVERFLOW  The buffer is full; the bytes that did not fit are
+ *                            dropped.
  */
 int rak_at_receive(const uint8_t *data, size_t size);
 

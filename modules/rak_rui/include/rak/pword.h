@@ -22,8 +22,8 @@ extern "C" {
  * @param buf  Receives the password, or "00000000" if none was set.
  * @param size Size of @p buf; at least RAK_PWORD_MAX_LEN + 1.
  *
- * @retval 0       Success.
- * @retval -EINVAL @p size is too small.
+ * @retval 0                      Success.
+ * @retval -RZI_ERR_INVALID_PARAM @p size is too small.
  */
 int rak_pword_get(char *buf, size_t size);
 
@@ -32,9 +32,10 @@ int rak_pword_get(char *buf, size_t size);
  *
  * @param pword 1 to RAK_PWORD_MAX_LEN printable ASCII characters except '?'.
  *
- * @retval 0       Success.
- * @retval -EINVAL Invalid @p pword.
- * @retval -EIO    The password cannot be stored.
+ * @retval 0                      Success.
+ * @retval -RZI_ERR_INVALID_PARAM Invalid @p pword.
+ * @retval <0                     The password cannot be stored, a negative
+ *                                rzi_err code.
  */
 int rak_pword_set(const char *pword);
 
@@ -43,8 +44,8 @@ int rak_pword_set(const char *pword);
  *
  * Not exported to sketches: rak_system_restore_default() calls it.
  *
- * @retval 0    Success.
- * @retval -EIO The password was not deleted.
+ * @retval 0  Success.
+ * @retval <0 The password was not reset, a negative rzi_err code.
  */
 int rak_pword_reset(void);
 
