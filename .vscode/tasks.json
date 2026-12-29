@@ -286,6 +286,17 @@
             "problemMatcher": []
         },
         {
+            "label": "Flash: Erase (pyOCD)",
+            "type": "shell",
+            "command": "pyocd",
+            "args": [
+                "erase",
+                "-t", "${DEVICE}",
+                "--chip"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "Flash All",
             "dependsOrder": "sequence",
             "dependsOn": [

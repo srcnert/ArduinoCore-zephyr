@@ -1,6 +1,5 @@
 /*
  * Copyright (c) 2026 RAKwireless Technology Limited
- * Author: sercan.erat@rakwireless.com
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -92,17 +91,26 @@
 	};
 };
 
-/*
- * Same split as on the RAK4631: the last 8 KB of the variant's 32 KB
- * storage_partition hold the LoRa Basics Modem context.
- */
+/* The data map and the flash page size of the RAK4631 */
 /delete-node/ &storage_partition;
 
 &flash_sim0 {
+	erase-block-size = <4096>;
+
 	partitions {
 		storage_partition: partition@78000 {
 			label = "storage";
-			reg = <0x00078000 0x00006000>;
+			reg = <0x00078000 0x00002000>;
+		};
+
+		factory_partition: partition@7a000 {
+			label = "factory";
+			reg = <0x0007a000 0x00002000>;
+		};
+
+		user_storage_partition: partition@7c000 {
+			label = "user_storage";
+			reg = <0x0007c000 0x00002000>;
 		};
 
 		lora_context_partition: partition@7e000 {

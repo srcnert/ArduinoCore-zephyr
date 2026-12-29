@@ -1,5 +1,4 @@
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 # Included by each test project in test/; Twister passes RAK_BOARD and RAK_VARIANT with -x

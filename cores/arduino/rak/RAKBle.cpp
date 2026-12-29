@@ -1,6 +1,5 @@
 /*
  * Copyright (c) 2026 RAKwireless Technology Limited
- * Author: sercan.erat@rakwireless.com
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -27,11 +26,7 @@ bool rak::RAKBleSettings::advertiseInterval::set(int32_t adv_interval) {
 		return false;
 	}
 
-	if (rak_ble_set_adv_interval(adv_interval) != 0) {
-		return false;
-	}
-
-	return true;
+	return rak_ble_set_adv_interval(adv_interval) == 0;
 }
 
 int32_t rak::RAKBleSettings::advertiseInterval::get() {

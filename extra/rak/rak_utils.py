@@ -1,5 +1,4 @@
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 """Shared utilities and base class for RAKwireless west check commands."""

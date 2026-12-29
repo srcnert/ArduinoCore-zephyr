@@ -1,10 +1,9 @@
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 menu "RAKwireless Modules"
 rsource "rak_cpputest/Kconfig"
 rsource "rak_regout0_fix/Kconfig"
+rsource "rak_rui/Kconfig"
 rsource "rak_workqueue/Kconfig"
-rsource "rak_zephyr_ble/Kconfig"
 endmenu

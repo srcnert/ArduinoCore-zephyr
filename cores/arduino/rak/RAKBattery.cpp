@@ -1,6 +1,5 @@
 /*
  * Copyright (c) 2026 RAKwireless Technology Limited
- * Author: sercan.erat@rakwireless.com
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -14,6 +13,9 @@
 
 float rak::RAKBattery::get() {
 	int mv = rak_battery_get_mv();
+	if (mv < 0) {
+		return 0.0f;
+	}
 
-	return mv > 0 ? mv / 1000.0f : 0.0f;
+	return mv / 1000.0f;
 }

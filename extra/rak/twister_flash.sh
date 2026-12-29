@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 # Twister --flash-command for the test sketches: loads the sketch that

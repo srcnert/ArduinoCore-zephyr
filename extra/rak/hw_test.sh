@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # Copyright (c) 2026 RAKwireless Technology Limited
-# Author: sercan.erat@rakwireless.com
 # SPDX-License-Identifier: Apache-2.0
 
 # Test flashing, updating, recovering and debugging a RAK4631 on the bench:

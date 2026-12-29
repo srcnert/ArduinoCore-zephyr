@@ -1,6 +1,5 @@
 /*
  * Copyright (c) 2026 RAKwireless Technology Limited
- * Author: sercan.erat@rakwireless.com
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -8,6 +7,8 @@
 
 #ifndef _VARIANT_MPS2_AN386_
 #define _VARIANT_MPS2_AN386_
+
+#include <time.h>
 
 /*
  * Arm MPS2 with the AN386 (Cortex-M4F) FPGA image, as emulated by the
